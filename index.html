@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LibroSphere | DBMS Digital Library</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+/* HOME SPECIFIC */
+.hero{border-radius:var(--r-xl);padding:4rem;margin-bottom:2rem;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(0,87,255,0.12) 0%,rgba(9,18,38,0.4) 50%,rgba(155,109,255,0.1) 100%);border:1px solid var(--glass-border);}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,212,255,0.06),transparent 60%,rgba(155,109,255,0.06));pointer-events:none;}
+.hero-glow{position:absolute;top:-80px;right:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,0.15),transparent 70%);pointer-events:none;animation:heroGlow 6s ease-in-out infinite alternate;}
+@keyframes heroGlow{0%{transform:scale(1);opacity:.8;}100%{transform:scale(1.2);opacity:1;}}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,212,255,0.12);border:1px solid rgba(0,212,255,0.25);color:#7dd3fc;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .9rem;margin-bottom:1.5rem;}
+.hero h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:900;letter-spacing:-.04em;line-height:1.1;margin-bottom:1.1rem;}
+.hero h1 .hl{background:linear-gradient(90deg,var(--accent-cyan),var(--accent-violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero p{color:var(--text-secondary);font-size:1rem;max-width:540px;line-height:1.8;margin-bottom:2.2rem;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.6rem;}
+.chip{background:var(--glass);border:1px solid var(--glass-border);color:var(--text-secondary);font-size:.73rem;font-weight:600;padding:.35rem .9rem;border-radius:999px;display:flex;align-items:center;gap:.4rem;transition:all .3s var(--ease);cursor:default;}
+.chip:hover{background:var(--glass-hover);border-color:var(--accent-cyan);color:var(--accent-cyan);transform:translateY(-2px);}
+.chip-dot{width:6px;height:6px;border-radius:50%;background:var(--accent-cyan);}
+
+/* STATS */
+.stats-bar{display:flex;flex-wrap:wrap;gap:1px;background:var(--glass-border);border:1px solid var(--glass-border);border-radius:var(--r);overflow:hidden;margin:1.5rem 0;}
+.stat-item{flex:1;min-width:110px;background:var(--bg-surface);padding:1.1rem 1.2rem;text-align:center;transition:background .3s,transform .3s var(--ease);}
+.stat-item:hover{background:rgba(255,255,255,0.07);transform:scale(1.02);}
+.stat-num{font-size:1.6rem;font-weight:900;letter-spacing:-.04em;margin-bottom:.15rem;}
+.stat-label{font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);}
+
+/* TOPIC CARDS */
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.1rem;margin:1.5rem 0;}
+.topic-card{background:var(--bg-surface);border:1px solid var(--glass-border);border-radius:var(--r-lg);padding:1.5rem;text-decoration:none;display:block;position:relative;overflow:hidden;transition:all .35s var(--ease);}
+.topic-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .35s;background:linear-gradient(135deg,rgba(0,212,255,0.05),rgba(155,109,255,0.05));}
+.topic-card:hover{border-color:var(--glass-border-hover);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,0.4);}
+.topic-card:hover::before{opacity:1;}
+.tc-icon{font-size:2rem;margin-bottom:1rem;display:block;}
+.tc-num{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.4rem;}
+.tc-title{font-size:1rem;font-weight:800;color:var(--text-primary);margin-bottom:.5rem;letter-spacing:-.02em;}
+.tc-desc{font-size:.78rem;color:var(--text-secondary);line-height:1.6;}
+.tc-arrow{position:absolute;bottom:1.2rem;right:1.2rem;width:28px;height:28px;border-radius:50%;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--accent-cyan);transition:all .3s var(--ease);}
+.topic-card:hover .tc-arrow{background:rgba(0,212,255,.25);transform:translateX(3px);}
+
+/* OBJECTIVES */
+.obj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem;margin-top:1.5rem;}
+.obj-item{display:flex;align-items:flex-start;gap:.75rem;background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:var(--r);padding:1rem 1.1rem;transition:all .3s var(--ease);}
+.obj-item:hover{background:rgba(255,255,255,0.06);border-color:var(--glass-border-hover);transform:translateY(-2px);}
+.obj-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.obj-text{font-size:.81rem;color:var(--text-secondary);font-weight:500;line-height:1.5;padding-top:4px;}
+</style>
+</head>
+<body>
+
+<div class="aurora"><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div></div>
+<div class="grid-overlay"></div>
+<div class="vignette"></div>
+<div id="cursor-glow"></div>
+<div id="progress"></div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo-mark">
+      <div class="logo-gem">📘</div>
+      <div><div class="logo-name">LibroSphere</div><div class="logo-sub">DBMS Digital Library · Group 4</div></div>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="intro.html">Intro</a>
+      <a href="dbtypes.html">DB Types</a>
+      <a href="models.html">Models</a>
+      <a href="sql.html">SQL</a>
+      <a href="design.html">Design</a>
+      <a href="normalization.html">Normalization</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+    <div class="hdr-badge">✦ CC-BY · OER</div>
+  </div>
+</header>
+
+<main class="page">
+
+<div class="hero reveal">
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow">✦ Open Educational Resource</div>
+  <h1>Your complete guide to<br><span class="hl">Database Management Systems</span></h1>
+  <p>A curated collection of learning materials covering DBMS fundamentals, SQL, ER diagrams, and normalization — free, accessible, and openly licensed.</p>
+  <div class="hero-chips">
+    <div class="chip"><span class="chip-dot"></span>20+ Resources</div>
+    <div class="chip"><span class="chip-dot"></span>Video Lessons</div>
+    <div class="chip"><span class="chip-dot"></span>Interactive Quizzes</div>
+    <div class="chip"><span class="chip-dot"></span>CC Licensed</div>
+    <div class="chip"><span class="chip-dot"></span>Group 4 Project</div>
+  </div>
+</div>
+
+<div class="stats-bar reveal" style="transition-delay:.05s">
+  <div class="stat-item"><div class="stat-num" style="color:var(--accent-cyan)" id="s1">9</div><div class="stat-label">Topic Sections</div></div>
+  <div class="stat-item"><div class="stat-num" style="color:var(--accent-violet)" id="s2">20+</div><div class="stat-label">OER Resources</div></div>
+  <div class="stat-item"><div class="stat-num" style="color:var(--accent-teal)" id="s3">3</div><div class="stat-label">Normal Forms</div></div>
+  <div class="stat-item"><div class="stat-num" style="color:var(--accent-gold)" id="s4">4</div><div class="stat-label">SQL Operations</div></div>
+  <div class="stat-item"><div class="stat-num" style="color:var(--accent-rose)">CC</div><div class="stat-label">Open License</div></div>
+</div>
+
+<!-- Learning Objectives -->
+<div class="card reveal" style="transition-delay:.08s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num gold">★</div>
+    <div><div class="sec-title">Learning Objectives</div><span class="sec-sub">What you'll master in this course</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="obj-grid">
+      <div class="obj-item"><div class="obj-icon" style="background:rgba(0,212,255,.15)">🗄️</div><div class="obj-text">Understand what a database is and how it works</div></div>
+      <div class="obj-item"><div class="obj-icon" style="background:rgba(0,229,195,.15)">🗂️</div><div class="obj-text">Identify different types of databases and DBMS systems</div></div>
+      <div class="obj-item"><div class="obj-icon" style="background:rgba(255,107,138,.15)">📐</div><div class="obj-text">Explain data models — Relational, Hierarchical, Network</div></div>
+      <div class="obj-item"><div class="obj-icon" style="background:rgba(245,166,35,.15)">💻</div><div class="obj-text">Perform SQL operations: SELECT, INSERT, UPDATE, DELETE</div></div>
+      <div class="obj-item"><div class="obj-icon" style="background:rgba(155,109,255,.15)">✏️</div><div class="obj-text">Design a database using Entity-Relationship diagrams</div></div>
+      <div class="obj-item"><div class="obj-icon" style="background:rgba(0,212,255,.15)">⚙️</div><div class="obj-text">Apply normalization (1NF, 2NF, 3NF) to reduce redundancy</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Topic Navigation Grid -->
+<div class="card reveal" style="transition-delay:.1s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num cyan">📚</div>
+    <div><div class="sec-title">All Topics</div><span class="sec-sub">Click any topic to start learning</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="topics-grid">
+      <a href="intro.html" class="topic-card">
+        <span class="tc-icon">🗄️</span>
+        <div class="tc-num">Topic 01</div>
+        <div class="tc-title">Introduction to Databases</div>
+        <div class="tc-desc">Core concepts, advantages over file systems, vocabulary, and your first SQL table.</div>
+        <div class="tc-arrow">→</div>
+      </a>
+      <a href="dbtypes.html" class="topic-card">
+        <span class="tc-icon">🌐</span>
+        <div class="tc-num">Topic 02</div>
+        <div class="tc-title">Types of Databases</div>
+        <div class="tc-desc">Relational, NoSQL, Distributed — popular systems compared with use cases.</div>
+        <div class="tc-arrow">→</div>
+      </a>
+      <a href="models.html" class="topic-card">
+        <span class="tc-icon">📐</span>
+        <div class="tc-num">Topic 03</div>
+        <div class="tc-title">Data Models</div>
+        <div class="tc-desc">Relational, Hierarchical, and Network models — structure & flexibility compared.</div>
+        <div class="tc-arrow">→</div>
+      </a>
+      <a href="sql.html" class="topic-card">
+        <span class="tc-icon">💻</span>
+        <div class="tc-num">Topic 04</div>
+        <div class="tc-title">Basic SQL — CRUD</div>
+        <div class="tc-desc">SELECT, INSERT, UPDATE, DELETE — plus JOINs and video tutorials.</div>
+        <div class="tc-arrow">→</div>
+      </a>
+      <a href="design.html" class="topic-card">
+        <span class="tc-icon">✏️</span>
+        <div class="tc-num">Topic 05</div>
+        <div class="tc-title">Database Design & ER Diagrams</div>
+        <div class="tc-desc">Entities, attributes, primary keys, foreign keys, and relationships.</div>
+        <div class="tc-arrow">→</div>
+      </a>
+      <a href="normalization.html" class="topic-card">
+        <span class="tc-icon">⚙️</span>
+        <div class="tc-num">Topic 06</div>
+        <div class="tc-title">Normalization</div>
+        <div class="tc-desc">1NF → 2NF → 3NF: eliminating redundancy and anomalies step by step.</div>
+        <div class="tc-arrow">→</div>
+      </a>
+      <a href="resources.html" class="topic-card">
+        <span class="tc-icon">📚</span>
+        <div class="tc-num">Topic 07</div>
+        <div class="tc-title">OER Resources & Videos</div>
+        <div class="tc-desc">Curated textbooks, video tutorials, quizzes, and interactive sandboxes.</div>
+        <div class="tc-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="ft-logo">📘 Libro<span>Sphere</span></div>
+  <div class="ft-desc">Advanced Digital Library for Database Management Systems. All content aligned with learning objectives and Creative Commons licensing.</div>
+  <div class="ft-topics">
+    <a href="intro.html" class="ft-chip">Introduction</a>
+    <a href="dbtypes.html" class="ft-chip">DB Types</a>
+    <a href="models.html" class="ft-chip">Data Models</a>
+    <a href="sql.html" class="ft-chip">SQL CRUD</a>
+    <a href="design.html" class="ft-chip">ER Diagrams</a>
+    <a href="normalization.html" class="ft-chip">Normalization</a>
+    <a href="resources.html" class="ft-chip">OER Resources</a>
+  </div>
+  <div class="ft-copy">Group 4 Project · Promoting inclusive education through open educational resources</div>
+</footer>
+<button id="scrolltop" title="Back to top">↑</button>
+
+<script src="_shared.js"></script>
+<script>
+function animCount(id,target){
+  const el=document.getElementById(id);if(!el)return;
+  let s=0;const t=setInterval(()=>{s+=target/60;if(s>=target){el.textContent=target;clearInterval(t);}else el.textContent=Math.floor(s);},20);
+}
+const sObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){animCount('s1',9);animCount('s3',3);animCount('s4',4);sObs.unobserve(e.target);}});},{threshold:.5});
+const sb=document.querySelector('.stats-bar');if(sb)sObs.observe(sb);
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Models | LibroSphere</title>
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+<div class="aurora"><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div></div>
+<div class="grid-overlay"></div><div class="vignette"></div>
+<div id="cursor-glow"></div><div id="progress"></div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo-mark">
+      <div class="logo-gem">📘</div>
+      <div><div class="logo-name">LibroSphere</div><div class="logo-sub">DBMS Digital Library · Group 4</div></div>
+    </a>
+    <nav>
+      <a href="index.html">Home</a><a href="intro.html">Intro</a><a href="dbtypes.html">DB Types</a><a href="models.html">Models</a>
+      <a href="sql.html">SQL</a><a href="design.html">Design</a><a href="normalization.html">Normalization</a><a href="resources.html">Resources</a>
+    </nav>
+    <div class="hdr-badge">✦ Topic 03</div>
+  </div>
+</header>
+
+<main class="page">
+
+<div class="breadcrumb reveal">
+  <a href="index.html">Home</a><span>/</span><span style="color:var(--accent-teal)">Data Models</span>
+</div>
+
+<div class="page-hero reveal" style="background:linear-gradient(135deg,rgba(0,229,195,0.1),rgba(9,18,38,0.5),rgba(0,87,255,0.06));border-color:rgba(0,229,195,0.2);">
+  <div class="page-hero-eyebrow" style="background:rgba(0,229,195,0.12);border-color:rgba(0,229,195,0.25);color:#5eead4;">📐 Topic 03</div>
+  <h1>Understanding <span class="hl">Data Models</span></h1>
+  <p>Compare Relational, Hierarchical, and Network data models. Learn how each organizes data, their strengths and weaknesses, and when to use them.</p>
+</div>
+
+<!-- Relational -->
+<div class="card reveal" style="transition-delay:.05s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num teal">01</div>
+    <div><div class="sec-title">Relational Model</div><span class="sec-sub">Tables, keys, and SQL — the most widely used</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <p style="font-size:.88rem;color:var(--text-secondary);line-height:1.8;margin-bottom:1.25rem;">The <strong style="color:var(--text-primary)">Relational Model</strong> organizes data into <em>tables (relations)</em>. Relationships between tables are defined using <strong style="color:var(--text-primary)">Primary Keys (PK)</strong> and <strong style="color:var(--text-primary)">Foreign Keys (FK)</strong>. It was proposed by E.F. Codd in 1970 and remains the dominant model today.</p>
+    <div class="info-grid">
+      <div class="tile"><div class="tile-label">Structure</div><div class="tile-val">2D Tables (rows × columns). Multiple tables are linked via foreign key references.</div></div>
+      <div class="tile"><div class="tile-label">Relationship Types</div><div class="tile-val">1:1 (one-to-one), 1:M (one-to-many), M:N (many-to-many via junction table)</div></div>
+      <div class="tile"><div class="tile-label">Flexibility</div><div class="tile-val">High — any table can be joined to any other if they share a key. New relationships can be added easily.</div></div>
+      <div class="tile"><div class="tile-label">Real Example</div><div class="tile-val">Books → Borrow (via book_id FK). Users → Borrow (via user_id FK). Classic library system.</div></div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">SQL — Relational Model</span><button class="copy-btn" onclick="cp(this)">Copy</button></div>
+      <pre><span class="cm">-- Relational: Books linked to Authors via FK</span>
+<span class="kw">CREATE TABLE</span> <span class="fn">Authors</span> (author_id <span class="kw">INT PRIMARY KEY</span>, name <span class="kw">VARCHAR</span>(100));
+<span class="kw">CREATE TABLE</span> <span class="fn">Books</span>   (book_id <span class="kw">INT PRIMARY KEY</span>, title <span class="kw">VARCHAR</span>(200),
+                        author_id <span class="kw">INT REFERENCES</span> Authors(author_id));</pre>
+    </div>
+    <div class="tags"><span class="tag teal">Most Popular</span><span class="tag cyan">SQL-based</span><span class="tag gold">ACID Compliant</span></div>
+  </div>
+</div>
+
+<!-- Hierarchical -->
+<div class="card reveal" style="transition-delay:.08s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num violet">02</div>
+    <div><div class="sec-title">Hierarchical Model</div><span class="sec-sub">Tree structure, parent-child relationships</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <p style="font-size:.88rem;color:var(--text-secondary);line-height:1.8;margin-bottom:1.25rem;">The <strong style="color:var(--text-primary)">Hierarchical Model</strong> organizes data in a tree structure. Each record has one parent, and a parent can have many children (1:N). Data flows top-down from a root node. Used in early IBM systems like IMS.</p>
+    <div class="info-grid">
+      <div class="tile"><div class="tile-label">Structure</div><div class="tile-val">Inverted tree. Root node at top. Each node has exactly one parent. Like a company org chart.</div></div>
+      <div class="tile"><div class="tile-label">Relationship Types</div><div class="tile-val">Only 1:N (one-to-many). A child can only have one parent — no exceptions.</div></div>
+      <div class="tile"><div class="tile-label">Flexibility</div><div class="tile-val">Low — changing the hierarchy requires restructuring the whole tree. Rigid by design.</div></div>
+      <div class="tile"><div class="tile-label">Real Example</div><div class="tile-val">Genre → Subgenre → Books. "Fiction" → "Sci-Fi" → "Dune". Or a company: CEO → Manager → Employee.</div></div>
+    </div>
+    <div class="info-grid">
+      <div class="tile"><div class="tile-label">✅ Strengths</div><div class="tile-val">Very fast retrieval for known paths. Simple to understand. Great for top-down data like org charts.</div></div>
+      <div class="tile"><div class="tile-label">❌ Weaknesses</div><div class="tile-val">Cannot represent M:N relationships. Redundant data if a child has multiple parents. Inflexible.</div></div>
+    </div>
+    <div class="tags"><span class="tag violet">Legacy Systems</span><span class="tag rose">1:N Only</span><span class="tag gold">IBM IMS</span></div>
+  </div>
+</div>
+
+<!-- Network -->
+<div class="card reveal" style="transition-delay:.11s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num rose">03</div>
+    <div><div class="sec-title">Network Model</div><span class="sec-sub">Graph structure with many-to-many support</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <p style="font-size:.88rem;color:var(--text-secondary);line-height:1.8;margin-bottom:1.25rem;">The <strong style="color:var(--text-primary)">Network Model</strong> is an extension of the hierarchical model. It uses a graph structure where records (nodes) can have multiple parents and multiple children. Relationships are defined as "sets." Developed by Charles Bachman in the 1960s.</p>
+    <div class="info-grid">
+      <div class="tile"><div class="tile-label">Structure</div><div class="tile-val">Directed graph. Nodes (records) connected by named sets/pointers. Multiple parents allowed.</div></div>
+      <div class="tile"><div class="tile-label">Relationship Types</div><div class="tile-val">M:N supported. A book can belong to multiple genres; a student can take multiple courses.</div></div>
+      <div class="tile"><div class="tile-label">Flexibility</div><div class="tile-val">Medium — more flexible than hierarchical, but navigating complex graphs requires pointer traversal code.</div></div>
+      <div class="tile"><div class="tile-label">Real Example</div><div class="tile-val">A book can have multiple authors AND belong to multiple genres — impossible in hierarchical, easy here.</div></div>
+    </div>
+    <div class="tags"><span class="tag rose">Graph Structure</span><span class="tag violet">M:N Relationships</span><span class="tag gold">CODASYL Standard</span></div>
+  </div>
+</div>
+
+<!-- Comparison Table -->
+<div class="card reveal" style="transition-delay:.14s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num gold">04</div>
+    <div><div class="sec-title">Side-by-Side Comparison</div><span class="sec-sub">All three models at a glance</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <table class="cmp-table">
+      <thead><tr><th>Model</th><th>Structure</th><th>Relationships</th><th>Flexibility</th><th>Use Case</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color:var(--text-primary)">Relational</strong></td><td>Tables (2D)</td><td>1:1, 1:M, M:N</td><td><span class="badge hi">✓ High</span></td><td>Most modern apps</td></tr>
+        <tr><td><strong style="color:var(--text-primary)">Hierarchical</strong></td><td>Tree (top-down)</td><td>1:N only</td><td><span class="badge lo">✗ Low</span></td><td>Legacy IBM systems</td></tr>
+        <tr><td><strong style="color:var(--text-primary)">Network</strong></td><td>Graph (nodes)</td><td>M:N via sets</td><td><span class="badge md">~ Medium</span></td><td>Older enterprise DBs</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Video -->
+<div class="card reveal" style="transition-delay:.17s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num teal">▶</div>
+    <div><div class="sec-title">Video Tutorials</div><span class="sec-sub">Visual explanations of data models</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/qI_g1HUer0Y" title="Relational Database Concepts" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Relational Database Concepts</div>
+          <div class="video-meta"><span class="video-badge">▶ Video</span> GeeksforGeeks · Tables, Keys, Relations</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/ztHopE5Wnpc" title="Database Models Explained" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Hierarchical vs Network vs Relational Models</div>
+          <div class="video-meta"><span class="video-badge">▶ Video</span> Clear comparison with diagrams</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="topic-nav reveal" style="transition-delay:.2s">
+  <a href="dbtypes.html" class="topic-pill prev"><span class="pill-icon">🌐</span><span><span class="pill-dir">Prev Topic</span>Types of Databases</span></a>
+  <a href="sql.html" class="topic-pill next"><span class="pill-icon">💻</span><span><span class="pill-dir">Next Topic</span>SQL CRUD Operations</span></a>
+</div>
+
+</main>
+
+<footer>
+  <div class="ft-logo">📘 Libro<span>Sphere</span></div>
+  <div class="ft-desc">Advanced Digital Library for Database Management Systems. Openly licensed for all learners.</div>
+  <div class="ft-topics">
+    <a href="index.html" class="ft-chip">Home</a><a href="intro.html" class="ft-chip">Introduction</a><a href="dbtypes.html" class="ft-chip">DB Types</a>
+    <a href="sql.html" class="ft-chip">SQL CRUD</a><a href="design.html" class="ft-chip">ER Diagrams</a><a href="normalization.html" class="ft-chip">Normalization</a><a href="resources.html" class="ft-chip">Resources</a>
+  </div>
+  <div class="ft-copy">Group 4 Project · CC-BY Open License</div>
+</footer>
+<button id="scrolltop" title="Back to top">↑</button>
+<script src="_shared.js"></script>
+</body>
+</html>

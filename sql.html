@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL CRUD Operations | LibroSphere</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+.sql-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.25rem 0;}
+.sql-card{border-radius:var(--r);overflow:hidden;border:1px solid var(--glass-border);transition:all .3s var(--ease);}
+.sql-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.4);}
+.sql-head{padding:.6rem 1rem;display:flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;}
+.sql-dot{width:7px;height:7px;border-radius:50%;}
+.sql-card.sel .sql-head{background:rgba(0,212,255,0.15);color:#67e8f9;}.sql-card.sel .sql-dot{background:var(--accent-cyan);}
+.sql-card.ins .sql-head{background:rgba(0,229,195,0.15);color:#5eead4;}.sql-card.ins .sql-dot{background:var(--accent-teal);}
+.sql-card.upd .sql-head{background:rgba(245,166,35,0.15);color:#fcd34d;}.sql-card.upd .sql-dot{background:var(--accent-gold);}
+.sql-card.del .sql-head{background:rgba(255,107,138,0.15);color:#fda4af;}.sql-card.del .sql-dot{background:var(--accent-rose);}
+.sql-card pre{padding:.9rem 1rem;font-size:.72rem;background:rgba(0,0,0,0.45);border-radius:0;}
+
+/* QUIZ */
+.quiz-wrap{background:rgba(155,109,255,0.07);border:1px solid rgba(155,109,255,0.2);border-radius:var(--r-lg);padding:1.5rem;margin-top:1.25rem;}
+.quiz-q{font-size:.9rem;font-weight:700;color:var(--text-primary);margin-bottom:1rem;}
+.quiz-opts{display:flex;flex-direction:column;gap:.5rem;}
+.quiz-opt{background:rgba(255,255,255,0.04);border:1px solid var(--glass-border);border-radius:var(--r);padding:.8rem 1.1rem;font-size:.82rem;color:var(--text-secondary);cursor:pointer;transition:all .25s var(--ease);text-align:left;}
+.quiz-opt:hover{background:rgba(0,212,255,.08);border-color:rgba(0,212,255,.3);color:var(--accent-cyan);}
+.quiz-opt.correct{background:rgba(0,229,195,.12);border-color:rgba(0,229,195,.4);color:#5eead4;}
+.quiz-opt.wrong{background:rgba(255,107,138,.1);border-color:rgba(255,107,138,.3);color:#fda4af;}
+.quiz-feedback{margin-top:.85rem;font-size:.82rem;font-weight:600;padding:.6rem 1rem;border-radius:var(--r);display:none;}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.ok{background:rgba(0,229,195,.1);color:#5eead4;border:1px solid rgba(0,229,195,.25);}
+.quiz-feedback.err{background:rgba(255,107,138,.1);color:#fda4af;border:1px solid rgba(255,107,138,.25);}
+.quiz-next{margin-top:.9rem;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-violet));border:none;color:white;font-size:.8rem;font-weight:700;padding:.6rem 1.4rem;border-radius:999px;cursor:pointer;display:none;font-family:inherit;transition:opacity .2s;}
+.quiz-next.show{display:inline-block;}
+.quiz-score{font-size:.78rem;color:var(--text-muted);margin-top:.5rem;}
+</style>
+</head>
+<body>
+<div class="aurora"><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div></div>
+<div class="grid-overlay"></div><div class="vignette"></div>
+<div id="cursor-glow"></div><div id="progress"></div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo-mark">
+      <div class="logo-gem">📘</div>
+      <div><div class="logo-name">LibroSphere</div><div class="logo-sub">DBMS Digital Library · Group 4</div></div>
+    </a>
+    <nav>
+      <a href="index.html">Home</a><a href="intro.html">Intro</a><a href="dbtypes.html">DB Types</a><a href="models.html">Models</a>
+      <a href="sql.html">SQL</a><a href="design.html">Design</a><a href="normalization.html">Normalization</a><a href="resources.html">Resources</a>
+    </nav>
+    <div class="hdr-badge">✦ Topic 04</div>
+  </div>
+</header>
+
+<main class="page">
+
+<div class="breadcrumb reveal">
+  <a href="index.html">Home</a><span>/</span><span style="color:var(--accent-gold)">SQL — CRUD Operations</span>
+</div>
+
+<div class="page-hero reveal" style="background:linear-gradient(135deg,rgba(245,166,35,0.1),rgba(9,18,38,0.5),rgba(0,212,255,0.06));border-color:rgba(245,166,35,0.2);">
+  <div class="page-hero-eyebrow" style="background:rgba(245,166,35,0.12);border-color:rgba(245,166,35,0.25);color:#fcd34d;">💻 Topic 04</div>
+  <h1>Basic <span class="hl">SQL — CRUD</span> Operations</h1>
+  <p>Master the four essential database operations: Create, Read, Update, Delete. Learn with real examples, then test your skills with the built-in quiz.</p>
+</div>
+
+<!-- CRUD Cards -->
+<div class="card reveal" style="transition-delay:.05s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num gold">01</div>
+    <div><div class="sec-title">The Four CRUD Operations</div><span class="sec-sub">SELECT · INSERT · UPDATE · DELETE</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="sql-grid">
+      <div class="sql-card sel"><div class="sql-head"><span class="sql-dot"></span>SELECT — Read</div>
+        <pre><span class="kw">SELECT</span> title, author
+<span class="kw">FROM</span> Books
+<span class="kw">WHERE</span> year &gt; 2015
+<span class="kw">ORDER BY</span> title;</pre></div>
+      <div class="sql-card ins"><div class="sql-head"><span class="sql-dot"></span>INSERT — Create</div>
+        <pre><span class="kw">INSERT INTO</span> Users
+  (name, role)
+<span class="kw">VALUES</span>
+  (<span class="str">'Ana Cruz'</span>, <span class="str">'Student'</span>);</pre></div>
+      <div class="sql-card upd"><div class="sql-head"><span class="sql-dot"></span>UPDATE — Modify</div>
+        <pre><span class="kw">UPDATE</span> Books
+<span class="kw">SET</span> status = <span class="str">'Borrowed'</span>
+<span class="kw">WHERE</span> book_id = 42;</pre></div>
+      <div class="sql-card del"><div class="sql-head"><span class="sql-dot"></span>DELETE — Remove</div>
+        <pre><span class="kw">DELETE FROM</span> Borrow
+<span class="kw">WHERE</span> borrow_id = 101;</pre></div>
+    </div>
+    <div class="tags"><span class="tag gold">CRUD</span><span class="tag cyan">SELECT</span><span class="tag teal">INSERT</span><span class="tag rose">DELETE</span></div>
+  </div>
+</div>
+
+<!-- SELECT deep dive -->
+<div class="card reveal" style="transition-delay:.08s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num cyan">02</div>
+    <div><div class="sec-title">SELECT in Depth</div><span class="sec-sub">Filtering, sorting, and aggregating data</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="code-wrap">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">SQL — SELECT Variants</span><button class="copy-btn" onclick="cp(this)">Copy</button></div>
+      <pre><span class="cm">-- 1. Basic select all columns</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> Books;
+
+<span class="cm">-- 2. Specific columns with filter</span>
+<span class="kw">SELECT</span> title, year <span class="kw">FROM</span> Books <span class="kw">WHERE</span> status = <span class="str">'Available'</span>;
+
+<span class="cm">-- 3. Count how many available books</span>
+<span class="kw">SELECT</span> <span class="fn">COUNT</span>(*) <span class="kw">AS</span> available_count <span class="kw">FROM</span> Books <span class="kw">WHERE</span> status = <span class="str">'Available'</span>;
+
+<span class="cm">-- 4. Books published after 2020, sorted by title</span>
+<span class="kw">SELECT</span> title, year <span class="kw">FROM</span> Books
+<span class="kw">WHERE</span> year &gt; 2020
+<span class="kw">ORDER BY</span> title <span class="kw">ASC</span>
+<span class="kw">LIMIT</span> 10;</pre>
+    </div>
+    <div class="info-grid">
+      <div class="tile"><div class="tile-label">WHERE</div><div class="tile-val">Filters rows based on a condition. Only rows where the condition is TRUE are returned.</div></div>
+      <div class="tile"><div class="tile-label">ORDER BY</div><div class="tile-val">Sorts results ASC (A→Z, 1→9) or DESC (Z→A, 9→1). Multiple columns allowed.</div></div>
+      <div class="tile"><div class="tile-label">LIMIT</div><div class="tile-val">Returns only the first N rows. Used for pagination or getting a quick sample.</div></div>
+      <div class="tile"><div class="tile-label">COUNT / SUM / AVG</div><div class="tile-val">Aggregate functions that compute totals, sums, or averages over a set of rows.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- JOINs -->
+<div class="card reveal" style="transition-delay:.11s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num teal">03</div>
+    <div><div class="sec-title">JOIN — Combining Tables</div><span class="sec-sub">INNER JOIN, LEFT JOIN, and when to use them</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="code-wrap">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">SQL — JOIN Examples</span><button class="copy-btn" onclick="cp(this)">Copy</button></div>
+      <pre><span class="cm">-- INNER JOIN: only rows with matching keys in BOTH tables</span>
+<span class="kw">SELECT</span>   u.name, b.title, br.borrow_date
+<span class="kw">FROM</span>     Borrow br
+  <span class="kw">JOIN</span>   Users u  <span class="kw">ON</span> br.user_id = u.user_id
+  <span class="kw">JOIN</span>   Books b  <span class="kw">ON</span> br.book_id = b.book_id
+<span class="kw">WHERE</span>    br.return_date <span class="kw">IS NULL</span>
+<span class="kw">ORDER BY</span> br.borrow_date <span class="kw">DESC</span>;
+
+<span class="cm">-- LEFT JOIN: all users, even if they never borrowed anything</span>
+<span class="kw">SELECT</span>   u.name, <span class="fn">COUNT</span>(br.borrow_id) <span class="kw">AS</span> total_borrows
+<span class="kw">FROM</span>     Users u
+  <span class="kw">LEFT JOIN</span> Borrow br <span class="kw">ON</span> u.user_id = br.user_id
+<span class="kw">GROUP BY</span> u.name
+<span class="kw">ORDER BY</span> total_borrows <span class="kw">DESC</span>;</pre>
+    </div>
+    <div class="info-grid">
+      <div class="tile"><div class="tile-label">INNER JOIN</div><div class="tile-val">Returns rows where the key exists in BOTH tables. Excludes unmatched rows.</div></div>
+      <div class="tile"><div class="tile-label">LEFT JOIN</div><div class="tile-val">Returns ALL rows from the left table, plus matched rows from the right. Unmatched right = NULL.</div></div>
+      <div class="tile"><div class="tile-label">GROUP BY</div><div class="tile-val">Groups rows with the same value so aggregate functions (COUNT, SUM) work per group.</div></div>
+    </div>
+    <div class="tags"><span class="tag teal">INNER JOIN</span><span class="tag cyan">LEFT JOIN</span><span class="tag violet">GROUP BY</span><span class="tag gold">HAVING</span></div>
+  </div>
+</div>
+
+<!-- Video Tutorials -->
+<div class="card reveal" style="transition-delay:.14s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num rose">▶</div>
+    <div><div class="sec-title">Video Tutorials — SQL</div><span class="sec-sub">Watch and practice SQL step by step</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/HXV3zeQKqGY" title="SQL Full Course" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">SQL Full Course for Beginners</div>
+          <div class="video-meta"><span class="video-badge">▶ Video</span> freeCodeCamp · ~4.5 hrs · Full CRUD + JOINs</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/p3qvj9hO_Bo" title="Learn SQL in 60 minutes" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Learn SQL in 60 Minutes</div>
+          <div class="video-meta"><span class="video-badge">▶ Video</span> Web Dev Simplified · Quick crash course</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/7S_tz1z_5bA" title="MySQL Joins Tutorial" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">SQL Joins Explained Visually</div>
+          <div class="video-meta"><span class="video-badge">▶ Video</span> Programming with Mosh · Visual diagrams</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Quiz -->
+<div class="card reveal" style="transition-delay:.17s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num violet">🧠</div>
+    <div><div class="sec-title">SQL Quiz — Test Yourself!</div><span class="sec-sub">4 questions on CRUD operations</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div id="quiz-container"></div>
+    <div class="quiz-score" id="quiz-score"></div>
+  </div>
+</div>
+
+<div class="topic-nav reveal" style="transition-delay:.2s">
+  <a href="models.html" class="topic-pill prev"><span class="pill-icon">📐</span><span><span class="pill-dir">Prev Topic</span>Data Models</span></a>
+  <a href="design.html" class="topic-pill next"><span class="pill-icon">✏️</span><span><span class="pill-dir">Next Topic</span>Database Design & ER</span></a>
+</div>
+
+</main>
+
+<footer>
+  <div class="ft-logo">📘 Libro<span>Sphere</span></div>
+  <div class="ft-desc">Advanced Digital Library for Database Management Systems. Openly licensed for all learners.</div>
+  <div class="ft-topics">
+    <a href="index.html" class="ft-chip">Home</a><a href="intro.html" class="ft-chip">Introduction</a><a href="dbtypes.html" class="ft-chip">DB Types</a>
+    <a href="models.html" class="ft-chip">Data Models</a><a href="design.html" class="ft-chip">ER Diagrams</a><a href="normalization.html" class="ft-chip">Normalization</a><a href="resources.html" class="ft-chip">Resources</a>
+  </div>
+  <div class="ft-copy">Group 4 Project · CC-BY Open License</div>
+</footer>
+<button id="scrolltop" title="Back to top">↑</button>
+<script src="_shared.js"></script>
+<script>
+const questions=[
+  {q:"Which SQL command is used to retrieve data from a table?",opts:["INSERT","UPDATE","SELECT","DELETE"],ans:2,explain:"SELECT is used to READ / retrieve data from a table. It's the R in CRUD."},
+  {q:"What does the WHERE clause do in a SELECT statement?",opts:["Sorts the results","Filters rows by a condition","Groups rows together","Limits the number of rows"],ans:1,explain:"WHERE filters rows — only rows where the condition is TRUE are returned."},
+  {q:"Which command adds a new row to a table?",opts:["CREATE","UPDATE","ALTER","INSERT INTO"],ans:3,explain:"INSERT INTO adds (creates) a new row. Use VALUES to supply the data."},
+  {q:"You want to combine data from two tables. Which clause do you use?",opts:["UNION","WHERE","JOIN","GROUP BY"],ans:2,explain:"JOIN combines rows from two or more tables based on a related key column."},
+];
+let cur=0,score=0;
+
+function renderQ(){
+  const qc=document.getElementById('quiz-container');
+  if(cur>=questions.length){
+    qc.innerHTML=`<div class="quiz-wrap"><div class="quiz-q">🎉 Quiz Complete! You scored ${score}/${questions.length}.</div><button class="quiz-next show" onclick="restartQuiz()">Restart Quiz</button></div>`;
+    document.getElementById('quiz-score').textContent='';
+    return;
+  }
+  const q=questions[cur];
+  qc.innerHTML=`<div class="quiz-wrap">
+    <div class="quiz-q">Q${cur+1}/${questions.length}: ${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="answer(this,${i})">${o}</button>`).join('')}</div>
+    <div class="quiz-feedback" id="qfb"></div>
+    <button class="quiz-next" id="qnext" onclick="nextQ()">Next →</button>
+  </div>`;
+  document.getElementById('quiz-score').textContent=`Score: ${score}/${questions.length} | Question ${cur+1} of ${questions.length}`;
+}
+
+function answer(btn,idx){
+  const q=questions[cur];
+  const opts=document.querySelectorAll('.quiz-opt');
+  opts.forEach(b=>b.disabled=true);
+  const fb=document.getElementById('qfb');
+  if(idx===q.ans){score++;btn.classList.add('correct');fb.textContent='✅ Correct! '+q.explain;fb.className='quiz-feedback show ok';}
+  else{btn.classList.add('wrong');opts[q.ans].classList.add('correct');fb.textContent='❌ Not quite. '+q.explain;fb.className='quiz-feedback show err';}
+  document.getElementById('qnext').classList.add('show');
+}
+
+function nextQ(){cur++;renderQ();}
+function restartQuiz(){cur=0;score=0;renderQ();}
+renderQ();
+</script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Normalization | LibroSphere</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+.norm{display:flex;flex-direction:column;gap:1rem;margin:1.25rem 0;}
+.norm-row{display:flex;align-items:flex-start;gap:1rem;background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:var(--r);padding:1.1rem 1.2rem;transition:all .3s var(--ease);}
+.norm-row:hover{background:rgba(255,255,255,0.055);border-color:rgba(255,255,255,0.15);transform:translateX(4px);}
+.nf-badge{flex-shrink:0;font-size:.65rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:.35rem .7rem;border-radius:8px;margin-top:1px;}
+.nf1{background:rgba(0,212,255,.15);color:#67e8f9;border:1px solid rgba(0,212,255,.3);}
+.nf2{background:rgba(0,229,195,.15);color:#5eead4;border:1px solid rgba(0,229,195,.3);}
+.nf3{background:rgba(155,109,255,.15);color:#c4b5fd;border:1px solid rgba(155,109,255,.3);}
+.norm-h{font-size:.88rem;font-weight:700;color:var(--text-primary);margin-bottom:.3rem;}
+.norm-p{font-size:.8rem;color:var(--text-secondary);line-height:1.65;}
+
+/* BEFORE/AFTER */
+.ba-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0;}
+@media(max-width:600px){.ba-wrap{grid-template-columns:1fr;}}
+.ba-card{background:rgba(0,0,0,0.4);border-radius:var(--r);overflow:hidden;border:1px solid var(--glass-border);}
+.ba-head{padding:.5rem 1rem;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;}
+.ba-head.before{background:rgba(255,107,138,.12);color:#fda4af;border-bottom:1px solid rgba(255,107,138,.2);}
+.ba-head.after{background:rgba(0,229,195,.12);color:#5eead4;border-bottom:1px solid rgba(0,229,195,.2);}
+.ba-card table{width:100%;border-collapse:collapse;font-size:.75rem;}
+.ba-card th{background:rgba(255,255,255,0.05);padding:.4rem .6rem;color:var(--text-muted);font-weight:700;font-size:.65rem;letter-spacing:.05em;text-align:left;border-bottom:1px solid rgba(255,255,255,0.06);}
+.ba-card td{padding:.38rem .6rem;color:var(--text-secondary);border-bottom:1px solid rgba(255,255,255,0.04);}
+.ba-card td.bad{color:#fda4af;font-style:italic;}
+.ba-card td.pk{color:var(--text-primary);font-weight:700;}
+</style>
+</head>
+<body>
+<div class="aurora"><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div></div>
+<div class="grid-overlay"></div><div class="vignette"></div>
+<div id="cursor-glow"></div><div id="progress"></div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo-mark">
+      <div class="logo-gem">📘</div>
+      <div><div class="logo-name">LibroSphere</div><div class="logo-sub">DBMS Digital Library · Group 4</div></div>
+    </a>
+    <nav>
+      <a href="index.html">Home</a><a href="intro.html">Intro</a><a href="dbtypes.html">DB Types</a><a href="models.html">Models</a>
+      <a href="sql.html">SQL</a><a href="design.html">Design</a><a href="normalization.html">Normalization</a><a href="resources.html">Resources</a>
+    </nav>
+    <div class="hdr-badge">✦ Topic 06</div>
+  </div>
+</header>
+
+<main class="page">
+
+<div class="breadcrumb reveal">
+  <a href="index.html">Home</a><span>/</span><span style="color:var(--accent-cyan)">Normalization</span>
+</div>
+
+<div class="page-hero reveal" style="background:linear-gradient(135deg,rgba(0,212,255,0.1),rgba(9,18,38,0.5),rgba(0,229,195,0.06));border-color:rgba(0,212,255,0.2);">
+  <div class="page-hero-eyebrow">⚙️ Topic 06</div>
+  <h1><span class="hl">Normalization</span> — 1NF, 2NF, 3NF</h1>
+  <p>Learn how to systematically eliminate data redundancy and anomalies by applying the three normal forms step by step.</p>
+</div>
+
+<!-- Why Normalize -->
+<div class="card reveal" style="transition-delay:.05s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num cyan">01</div>
+    <div><div class="sec-title">Why Normalize?</div><span class="sec-sub">The problems normalization solves</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="info-grid">
+      <div class="tile"><div class="tile-label">🔁 Update Anomaly</div><div class="tile-val">If a publisher changes their address, you'd have to update it in every single book row. Miss one → data mismatch.</div></div>
+      <div class="tile"><div class="tile-label">➕ Insertion Anomaly</div><div class="tile-val">You can't add a publisher until they publish a book, because the publisher's data is stored with book data.</div></div>
+      <div class="tile"><div class="tile-label">🗑️ Deletion Anomaly</div><div class="tile-val">Delete the last book from a publisher, and you lose all info about that publisher — it was only stored with the book.</div></div>
+      <div class="tile"><div class="tile-label">💾 Wasted Space</div><div class="tile-val">Repeating publisher name and address in every book row wastes storage and makes the database harder to maintain.</div></div>
+    </div>
+    <div class="tags"><span class="tag rose">Anomalies Eliminated</span><span class="tag cyan">Saves Storage</span><span class="tag teal">Easier Updates</span><span class="tag violet">Consistent Data</span></div>
+  </div>
+</div>
+
+<!-- The Three Normal Forms -->
+<div class="card reveal" style="transition-delay:.08s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num teal">02</div>
+    <div><div class="sec-title">The Three Normal Forms</div><span class="sec-sub">1NF → 2NF → 3NF, each building on the last</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="norm">
+      <div class="norm-row">
+        <div class="nf-badge nf1">1NF</div>
+        <div>
+          <div class="norm-h">First Normal Form — Atomic Values</div>
+          <div class="norm-p">Each cell holds a <strong style="color:var(--text-primary)">single, indivisible value</strong>. No multi-valued attributes (e.g., "Fiction, Sci-Fi" in one cell). No repeating groups. Each row must be uniquely identifiable by a primary key.</div>
+        </div>
+      </div>
+      <div class="norm-row">
+        <div class="nf-badge nf2">2NF</div>
+        <div>
+          <div class="norm-h">Second Normal Form — No Partial Dependency</div>
+          <div class="norm-p">Must first be in 1NF. Every non-key attribute must depend on the <strong style="color:var(--text-primary)">whole primary key</strong>, not just part of it. This matters for composite keys (keys made of multiple columns). Split out partial dependencies into their own table.</div>
+        </div>
+      </div>
+      <div class="norm-row">
+        <div class="nf-badge nf3">3NF</div>
+        <div>
+          <div class="norm-h">Third Normal Form — No Transitive Dependency</div>
+          <div class="norm-p">Must first be in 2NF. No non-key attribute can depend on another non-key attribute. In other words: attributes must depend only on the primary key, not on each other. Remove <strong style="color:var(--text-primary)">transitive chains</strong>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 1NF Example -->
+<div class="card reveal" style="transition-delay:.11s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num cyan">03</div>
+    <div><div class="sec-title">1NF — Before &amp; After</div><span class="sec-sub">Removing multi-valued fields</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="ba-wrap">
+      <div class="ba-card">
+        <div class="ba-head before">❌ Before 1NF (Violates)</div>
+        <table>
+          <tr><th>book_id</th><th>title</th><th>genres</th></tr>
+          <tr><td class="pk">1</td><td>Dune</td><td class="bad">Sci-Fi, Fiction</td></tr>
+          <tr><td class="pk">2</td><td>1984</td><td class="bad">Dystopia, Fiction</td></tr>
+        </table>
+      </div>
+      <div class="ba-card">
+        <div class="ba-head after">✅ After 1NF (Fixed)</div>
+        <table>
+          <tr><th>book_id</th><th>title</th><th>genre</th></tr>
+          <tr><td class="pk">1</td><td>Dune</td><td>Sci-Fi</td></tr>
+          <tr><td class="pk">1</td><td>Dune</td><td>Fiction</td></tr>
+          <tr><td class="pk">2</td><td>1984</td><td>Dystopia</td></tr>
+          <tr><td class="pk">2</td><td>1984</td><td>Fiction</td></tr>
+        </table>
+      </div>
+    </div>
+    <p style="font-size:.8rem;color:var(--text-secondary);">Fix: Each genre gets its own row. A better fix is a separate Genres table with a junction table — but separating the multi-value is the core 1NF requirement.</p>
+  </div>
+</div>
+
+<!-- 3NF Before/After -->
+<div class="card reveal" style="transition-delay:.14s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num violet">04</div>
+    <div><div class="sec-title">3NF — Real SQL Example</div><span class="sec-sub">Splitting out transitive dependencies</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="ba-wrap">
+      <div class="ba-card">
+        <div class="ba-head before">❌ Before 3NF (publisher data repeats)</div>
+        <table>
+          <tr><th>book_id</th><th>title</th><th>publisher</th><th>pub_address</th></tr>
+          <tr><td class="pk">1</td><td>Dune</td><td class="bad">Ace</td><td class="bad">NY, USA</td></tr>
+          <tr><td class="pk">2</td><td>1984</td><td class="bad">Secker</td><td class="bad">London</td></tr>
+          <tr><td class="pk">3</td><td>Neuromancer</td><td class="bad">Ace</td><td class="bad">NY, USA</td></tr>
+        </table>
+      </div>
+      <div class="ba-card">
+        <div class="ba-head after">✅ After 3NF (separated tables)</div>
+        <table>
+          <tr><th>book_id</th><th>title</th><th>pub_id</th></tr>
+          <tr><td class="pk">1</td><td>Dune</td><td>10</td></tr>
+          <tr><td class="pk">2</td><td>1984</td><td>11</td></tr>
+          <tr><td class="pk">3</td><td>Neuromancer</td><td>10</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="code-wrap">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">SQL — Before &amp; After 3NF</span><button class="copy-btn" onclick="cp(this)">Copy</button></div>
+      <pre><span class="cm">-- Before: redundant publisher data in every book row</span>
+<span class="fn">Books</span>(book_id, title, publisher, publisher_address)
+
+<span class="cm">-- After 3NF: publisher data lives in its own table</span>
+<span class="fn">Publishers</span>  (publisher_id, name, address)
+<span class="fn">Books</span>       (book_id, title, publisher_id) <span class="cm">-- FK to Publishers</span>
+<span class="fn">Authors</span>     (author_id, name)
+<span class="fn">Book_Author</span> (book_id, author_id)  <span class="cm">-- M:N junction table</span></pre>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Summary -->
+<div class="card reveal" style="transition-delay:.17s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num gold">05</div>
+    <div><div class="sec-title">Summary — Normal Forms at a Glance</div><span class="sec-sub">Quick reference cheatsheet</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <table class="cmp-table">
+      <thead><tr><th>Normal Form</th><th>Rule</th><th>What to Remove</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color:#67e8f9">1NF</strong></td><td>Atomic values only</td><td>Multi-valued / repeating groups</td><td>Each cell has one value</td></tr>
+        <tr><td><strong style="color:#5eead4">2NF</strong></td><td>No partial dependency</td><td>Attributes that depend on part of a composite PK</td><td>Every attribute depends on the full PK</td></tr>
+        <tr><td><strong style="color:#c4b5fd">3NF</strong></td><td>No transitive dependency</td><td>Attributes that depend on other non-key attributes</td><td>Every attribute depends only on the PK</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Video -->
+<div class="card reveal" style="transition-delay:.2s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num rose">▶</div>
+    <div><div class="sec-title">Video Tutorials — Normalization</div><span class="sec-sub">Watch normalization explained with examples</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/GFQaEYEc8_8" title="Database Normalization" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Database Normalization — 1NF, 2NF, 3NF</div>
+          <div class="video-meta"><span class="video-badge">▶ Video</span> Decomplexify · Visual walkthrough</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/J-drts3N1Co" title="Normalization with examples" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Normalization with Real Examples</div>
+          <div class="video-meta"><span class="video-badge">▶ Video</span> Neso Academy · Step-by-step with tables</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="topic-nav reveal" style="transition-delay:.23s">
+  <a href="design.html" class="topic-pill prev"><span class="pill-icon">✏️</span><span><span class="pill-dir">Prev Topic</span>Database Design & ER</span></a>
+  <a href="resources.html" class="topic-pill next"><span class="pill-icon">📚</span><span><span class="pill-dir">Next Topic</span>OER Resources & Videos</span></a>
+</div>
+
+</main>
+
+<footer>
+  <div class="ft-logo">📘 Libro<span>Sphere</span></div>
+  <div class="ft-desc">Advanced Digital Library for Database Management Systems. Openly licensed for all learners.</div>
+  <div class="ft-topics">
+    <a href="index.html" class="ft-chip">Home</a><a href="intro.html" class="ft-chip">Introduction</a><a href="dbtypes.html" class="ft-chip">DB Types</a>
+    <a href="models.html" class="ft-chip">Data Models</a><a href="sql.html" class="ft-chip">SQL CRUD</a><a href="design.html" class="ft-chip">ER Diagrams</a><a href="resources.html" class="ft-chip">Resources</a>
+  </div>
+  <div class="ft-copy">Group 4 Project · CC-BY Open License</div>
+</footer>
+<button id="scrolltop" title="Back to top">↑</button>
+<script src="_shared.js"></script>
+</body>
+</html>

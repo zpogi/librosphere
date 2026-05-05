@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Databases | LibroSphere</title>
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+<div class="aurora"><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div></div>
+<div class="grid-overlay"></div><div class="vignette"></div>
+<div id="cursor-glow"></div><div id="progress"></div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo-mark">
+      <div class="logo-gem">📘</div>
+      <div><div class="logo-name">LibroSphere</div><div class="logo-sub">DBMS Digital Library · Group 4</div></div>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="intro.html">Intro</a>
+      <a href="dbtypes.html">DB Types</a>
+      <a href="models.html">Models</a>
+      <a href="sql.html">SQL</a>
+      <a href="design.html">Design</a>
+      <a href="normalization.html">Normalization</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+    <div class="hdr-badge">✦ Topic 01</div>
+  </div>
+</header>
+
+<main class="page">
+
+<div class="breadcrumb reveal">
+  <a href="index.html">Home</a><span>/</span><span style="color:var(--accent-cyan)">Introduction to Databases</span>
+</div>
+
+<div class="page-hero reveal" style="background:linear-gradient(135deg,rgba(0,212,255,0.1),rgba(9,18,38,0.5),rgba(0,87,255,0.08));border-color:rgba(0,212,255,0.2);">
+  <div class="page-hero-eyebrow">🗄️ Topic 01</div>
+  <h1>Introduction to <span class="hl">Databases</span></h1>
+  <p>Understand what a database is, why it matters, and how it's different from a plain file system. Learn the core vocabulary you'll use throughout this course.</p>
+</div>
+
+<!-- What is a Database -->
+<div class="card reveal" style="transition-delay:.05s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num cyan">01</div>
+    <div><div class="sec-title">What is a Database?</div><span class="sec-sub">Definition, purpose, and real-world context</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <p style="font-size:.88rem;color:var(--text-secondary);line-height:1.8;margin-bottom:1.25rem;">A <strong style="color:var(--text-primary)">database</strong> is an organized collection of structured data stored and managed electronically. A <strong style="color:var(--text-primary)">DBMS (Database Management System)</strong> is the software that manages, stores, retrieves, and secures that data. Think of the DBMS as the engine that runs underneath the data.</p>
+    <div class="info-grid">
+      <div class="tile"><div class="tile-label">Simple Definition</div><div class="tile-val">A structured digital filing cabinet where data is stored in an organized way and can be easily found, added, or changed.</div></div>
+      <div class="tile"><div class="tile-label">Real-world Example</div><div class="tile-val">A school system storing student records, grades, and attendance — all linked, normalized, and secure. Every Facebook profile you see comes from a database.</div></div>
+      <div class="tile"><div class="tile-label">Why Not Just Files?</div><div class="tile-val">Files can't search fast, handle multiple users, enforce rules, or prevent data duplication. Databases solve all of these.</div></div>
+    </div>
+    <div class="tags"><span class="tag cyan">Structured Data</span><span class="tag gold">DBMS</span><span class="tag teal">Digital Storage</span></div>
+  </div>
+</div>
+
+<!-- Advantages -->
+<div class="card reveal" style="transition-delay:.08s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num teal">02</div>
+    <div><div class="sec-title">Advantages Over File Systems</div><span class="sec-sub">Why databases replaced plain files</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="info-grid">
+      <div class="tile"><div class="tile-label">⚡ Faster Retrieval</div><div class="tile-val">Indexed queries find records in milliseconds, even with millions of rows. A file search would take seconds to minutes.</div></div>
+      <div class="tile"><div class="tile-label">🔁 No Redundancy</div><div class="tile-val">Data is stored once and referenced via keys. No duplicate student names across 5 different spreadsheets.</div></div>
+      <div class="tile"><div class="tile-label">✅ Data Consistency</div><div class="tile-val">Constraints (NOT NULL, UNIQUE, FOREIGN KEY) ensure data is always valid before it's saved.</div></div>
+      <div class="tile"><div class="tile-label">🔐 Role-based Security</div><div class="tile-val">Admins can read/write everything. Students can only view their own records. Permissions are built-in.</div></div>
+      <div class="tile"><div class="tile-label">👥 Concurrent Access</div><div class="tile-val">Hundreds of users can query the same database at the same time without data corruption.</div></div>
+      <div class="tile"><div class="tile-label">💾 Backup & Recovery</div><div class="tile-val">Transactions and logs allow data to be restored after crashes or accidental deletions.</div></div>
+    </div>
+    <div class="tags"><span class="tag cyan">Integrity</span><span class="tag teal">Security</span><span class="tag violet">Concurrency</span><span class="tag gold">Recovery</span></div>
+  </div>
+</div>
+
+<!-- Core Vocabulary -->
+<div class="card reveal" style="transition-delay:.11s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num violet">03</div>
+    <div><div class="sec-title">Core Vocabulary</div><span class="sec-sub">Essential terms every student must know</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="info-grid">
+      <div class="tile"><div class="tile-label">Table (Relation)</div><div class="tile-val">A grid of data organized into rows and columns — like a spreadsheet, but structured and enforced.</div></div>
+      <div class="tile"><div class="tile-label">Row (Record / Tuple)</div><div class="tile-val">One entry in a table. A single student's full information — their ID, name, and year — is one row.</div></div>
+      <div class="tile"><div class="tile-label">Column (Attribute / Field)</div><div class="tile-val">A named category of data. "student_id", "name", "enrollment_year" are all columns in a Students table.</div></div>
+      <div class="tile"><div class="tile-label">Primary Key (PK)</div><div class="tile-val">A unique identifier for each row. No two students can share the same student_id. Never null.</div></div>
+      <div class="tile"><div class="tile-label">Schema</div><div class="tile-val">The blueprint of the database — which tables exist, what columns each has, and what rules apply.</div></div>
+      <div class="tile"><div class="tile-label">Query</div><div class="tile-val">A question you ask the database, written in SQL. "Give me all students enrolled in 2023."</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- First SQL -->
+<div class="card reveal" style="transition-delay:.14s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num gold">04</div>
+    <div><div class="sec-title">Your First SQL Statement</div><span class="sec-sub">Create a table and add your first record</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="code-wrap">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">SQL — Create Table</span><button class="copy-btn" onclick="cp(this)">Copy</button></div>
+      <pre><span class="cm">-- Step 1: Define the table structure (schema)</span>
+<span class="kw">CREATE TABLE</span> <span class="fn">Students</span> (
+  student_id       <span class="kw">INT</span>          <span class="kw">PRIMARY KEY</span>,
+  name             <span class="kw">VARCHAR</span>(100) <span class="kw">NOT NULL</span>,
+  enrollment_year  <span class="kw">INT</span>,
+  email            <span class="kw">VARCHAR</span>(150) <span class="kw">UNIQUE</span>
+);
+
+<span class="cm">-- Step 2: Insert your first record</span>
+<span class="kw">INSERT INTO</span> <span class="fn">Students</span> (student_id, name, enrollment_year, email)
+<span class="kw">VALUES</span> (1, <span class="str">'Maria Santos'</span>, 2023, <span class="str">'maria@school.edu'</span>);
+
+<span class="cm">-- Step 3: Retrieve all students</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> Students;</pre>
+    </div>
+    <div class="tags"><span class="tag cyan">CREATE TABLE</span><span class="tag teal">INSERT INTO</span><span class="tag gold">SELECT</span><span class="tag violet">PRIMARY KEY</span></div>
+  </div>
+</div>
+
+<!-- Video Tutorials -->
+<div class="card reveal" style="transition-delay:.17s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num rose">▶</div>
+    <div><div class="sec-title">Video Tutorials</div><span class="sec-sub">Watch and learn — beginner-friendly explanations</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/wR0jg0eQsZA" title="Database Tutorial for Beginners" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Database Tutorial for Beginners</div>
+          <div class="video-meta"><span class="video-badge">▶ Video</span> freeCodeCamp · ~4 hrs · Full Course</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/HXV3zeQKqGY" title="SQL Full Course" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">SQL Full Course for Beginners</div>
+          <div class="video-meta"><span class="video-badge">▶ Video</span> freeCodeCamp · ~4.5 hrs · Hands-on</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Topic Navigation -->
+<div class="topic-nav reveal" style="transition-delay:.2s">
+  <a href="index.html" class="topic-pill prev">
+    <span class="pill-icon">🏠</span>
+    <span><span class="pill-dir">Back to</span>Home</span>
+  </a>
+  <a href="dbtypes.html" class="topic-pill next">
+    <span class="pill-icon">🌐</span>
+    <span><span class="pill-dir">Next Topic</span>Types of Databases</span>
+  </a>
+</div>
+
+</main>
+
+<footer>
+  <div class="ft-logo">📘 Libro<span>Sphere</span></div>
+  <div class="ft-desc">Advanced Digital Library for Database Management Systems. Openly licensed for all learners.</div>
+  <div class="ft-topics">
+    <a href="index.html" class="ft-chip">Home</a>
+    <a href="dbtypes.html" class="ft-chip">DB Types</a>
+    <a href="models.html" class="ft-chip">Data Models</a>
+    <a href="sql.html" class="ft-chip">SQL CRUD</a>
+    <a href="design.html" class="ft-chip">ER Diagrams</a>
+    <a href="normalization.html" class="ft-chip">Normalization</a>
+    <a href="resources.html" class="ft-chip">Resources</a>
+  </div>
+  <div class="ft-copy">Group 4 Project · CC-BY Open License</div>
+</footer>
+<button id="scrolltop" title="Back to top">↑</button>
+<script src="_shared.js"></script>
+</body>
+</html>

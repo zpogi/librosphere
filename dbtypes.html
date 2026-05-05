@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Types of Databases | LibroSphere</title>
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+<div class="aurora"><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div></div>
+<div class="grid-overlay"></div><div class="vignette"></div>
+<div id="cursor-glow"></div><div id="progress"></div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo-mark">
+      <div class="logo-gem">📘</div>
+      <div><div class="logo-name">LibroSphere</div><div class="logo-sub">DBMS Digital Library · Group 4</div></div>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="intro.html">Intro</a>
+      <a href="dbtypes.html">DB Types</a>
+      <a href="models.html">Models</a>
+      <a href="sql.html">SQL</a>
+      <a href="design.html">Design</a>
+      <a href="normalization.html">Normalization</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+    <div class="hdr-badge">✦ Topic 02</div>
+  </div>
+</header>
+
+<main class="page">
+
+<div class="breadcrumb reveal">
+  <a href="index.html">Home</a><span>/</span><span style="color:var(--accent-violet)">Types of Databases</span>
+</div>
+
+<div class="page-hero reveal" style="background:linear-gradient(135deg,rgba(155,109,255,0.1),rgba(9,18,38,0.5),rgba(0,212,255,0.06));border-color:rgba(155,109,255,0.2);">
+  <div class="page-hero-eyebrow" style="background:rgba(155,109,255,0.12);border-color:rgba(155,109,255,0.25);color:#c4b5fd;">🌐 Topic 02</div>
+  <h1>Types of <span class="hl">Databases</span> &amp; DBMS</h1>
+  <p>Explore Relational, NoSQL, and Distributed databases. Learn which popular DBMS tools are used in the industry and what functions they serve.</p>
+</div>
+
+<!-- DB Types Overview -->
+<div class="card reveal" style="transition-delay:.05s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num violet">01</div>
+    <div><div class="sec-title">Types of Databases</div><span class="sec-sub">Relational, NoSQL, Distributed, and more</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="info-grid">
+      <div class="tile"><div class="tile-label">🧮 Relational (SQL)</div><div class="tile-val">Tables with rows/columns. Strict schema. Uses SQL. Best for structured, consistent data. Examples: MySQL, PostgreSQL, SQLite, MS Access.</div></div>
+      <div class="tile"><div class="tile-label">🌐 NoSQL</div><div class="tile-val">Flexible schema. Multiple types: Document (MongoDB), Key-Value (Redis), Graph (Neo4j), Column (Cassandra). Best for scalability & varied data.</div></div>
+      <div class="tile"><div class="tile-label">🔗 Distributed</div><div class="tile-val">Data spread across multiple servers/nodes. High availability and fault tolerance. Example: Apache Cassandra, Google Spanner.</div></div>
+      <div class="tile"><div class="tile-label">☁️ Cloud Databases</div><div class="tile-val">Hosted on cloud providers. Auto-scaling, managed backups. Examples: AWS RDS, Google Firestore, Azure Cosmos DB.</div></div>
+    </div>
+    <div class="tags"><span class="tag cyan">Relational</span><span class="tag violet">NoSQL</span><span class="tag teal">Distributed</span><span class="tag gold">Cloud</span></div>
+  </div>
+</div>
+
+<!-- DBMS Comparison -->
+<div class="card reveal" style="transition-delay:.08s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num cyan">02</div>
+    <div><div class="sec-title">Popular DBMS Compared</div><span class="sec-sub">Side-by-side feature comparison</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <table class="cmp-table">
+      <thead><tr><th>DBMS</th><th>Type</th><th>Language</th><th>Speed</th><th>Best For</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color:var(--text-primary)">MySQL</strong></td><td>Relational</td><td>SQL</td><td><span class="badge hi">✓ Fast</span></td><td>Web apps, e-commerce</td></tr>
+        <tr><td><strong style="color:var(--text-primary)">PostgreSQL</strong></td><td>Relational</td><td>SQL</td><td><span class="badge hi">✓ Fast</span></td><td>Complex queries, analytics</td></tr>
+        <tr><td><strong style="color:var(--text-primary)">MongoDB</strong></td><td>NoSQL (Document)</td><td>MQL/JSON</td><td><span class="badge hi">✓ Fast</span></td><td>Flexible/unstructured data</td></tr>
+        <tr><td><strong style="color:var(--text-primary)">Redis</strong></td><td>NoSQL (Key-Value)</td><td>CLI / APIs</td><td><span class="badge hi">⚡ Fastest</span></td><td>Caching, sessions</td></tr>
+        <tr><td><strong style="color:var(--text-primary)">SQLite</strong></td><td>Relational</td><td>SQL</td><td><span class="badge md">~ Medium</span></td><td>Mobile apps, prototyping</td></tr>
+        <tr><td><strong style="color:var(--text-primary)">MS Access</strong></td><td>Relational</td><td>SQL / GUI</td><td><span class="badge lo">✗ Slower</span></td><td>Small business, beginners</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DBMS Functions -->
+<div class="card reveal" style="transition-delay:.11s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num teal">03</div>
+    <div><div class="sec-title">Core DBMS Functions</div><span class="sec-sub">What every DBMS must do</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="info-grid">
+      <div class="tile"><div class="tile-label">💾 Data Storage</div><div class="tile-val">Organizes data on disk in an optimized format. Manages file structures, indexes, and buffers for efficient access.</div></div>
+      <div class="tile"><div class="tile-label">🔍 Query Processing</div><div class="tile-val">Parses SQL, creates an execution plan, optimizes it, and runs it. The query optimizer chooses the fastest path.</div></div>
+      <div class="tile"><div class="tile-label">🔐 Security</div><div class="tile-val">Authentication (who can log in), authorization (what they can do), and encryption (data at rest and in transit).</div></div>
+      <div class="tile"><div class="tile-label">💼 Backup & Recovery</div><div class="tile-val">Scheduled backups, transaction logs, and point-in-time recovery. Protects against hardware failure or human error.</div></div>
+      <div class="tile"><div class="tile-label">👥 Concurrency Control</div><div class="tile-val">Allows multiple users to access data simultaneously without conflicts using locks and transactions (ACID).</div></div>
+      <div class="tile"><div class="tile-label">🧹 Data Integrity</div><div class="tile-val">Enforces constraints like UNIQUE, NOT NULL, FOREIGN KEY so bad data never enters the database.</div></div>
+    </div>
+    <div class="tags"><span class="tag cyan">ACID Properties</span><span class="tag teal">Transactions</span><span class="tag gold">Indexing</span><span class="tag violet">Query Optimizer</span></div>
+  </div>
+</div>
+
+<!-- When to Choose -->
+<div class="card reveal" style="transition-delay:.14s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num rose">04</div>
+    <div><div class="sec-title">When to Choose Which?</div><span class="sec-sub">Decision guide for database selection</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="info-grid">
+      <div class="tile"><div class="tile-label">📋 Use Relational if...</div><div class="tile-val">Your data is structured, relationships matter, data consistency is critical (e.g. banking, school records, inventory).</div></div>
+      <div class="tile"><div class="tile-label">🌐 Use NoSQL if...</div><div class="tile-val">Your data changes shape often, you need massive scalability, or you're storing things like JSON documents, social feeds, or game states.</div></div>
+      <div class="tile"><div class="tile-label">🔗 Use Distributed if...</div><div class="tile-val">You need 24/7 uptime, global coverage, or fault tolerance. No single server should be a point of failure.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Video -->
+<div class="card reveal" style="transition-delay:.17s">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num violet">▶</div>
+    <div><div class="sec-title">Video Tutorials</div><span class="sec-sub">SQL vs NoSQL, database types explained</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/ZS_kXvOeQ5Y" title="SQL vs NoSQL" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">SQL vs NoSQL Explained</div>
+          <div class="video-meta"><span class="video-badge">▶ Video</span> Academind · Clear comparison with examples</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <iframe src="https://www.youtube.com/embed/OqjJjpjDRLc" title="Types of Databases" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-info">
+          <div class="video-title">7 Types of Databases — Overview</div>
+          <div class="video-meta"><span class="video-badge">▶ Video</span> Fireship · Short, punchy overview</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="topic-nav reveal" style="transition-delay:.2s">
+  <a href="intro.html" class="topic-pill prev"><span class="pill-icon">🗄️</span><span><span class="pill-dir">Prev Topic</span>Introduction to Databases</span></a>
+  <a href="models.html" class="topic-pill next"><span class="pill-icon">📐</span><span><span class="pill-dir">Next Topic</span>Data Models</span></a>
+</div>
+
+</main>
+
+<footer>
+  <div class="ft-logo">📘 Libro<span>Sphere</span></div>
+  <div class="ft-desc">Advanced Digital Library for Database Management Systems. Openly licensed for all learners.</div>
+  <div class="ft-topics">
+    <a href="index.html" class="ft-chip">Home</a><a href="intro.html" class="ft-chip">Introduction</a><a href="models.html" class="ft-chip">Data Models</a>
+    <a href="sql.html" class="ft-chip">SQL CRUD</a><a href="design.html" class="ft-chip">ER Diagrams</a><a href="normalization.html" class="ft-chip">Normalization</a><a href="resources.html" class="ft-chip">Resources</a>
+  </div>
+  <div class="ft-copy">Group 4 Project · CC-BY Open License</div>
+</footer>
+<button id="scrolltop" title="Back to top">↑</button>
+<script src="_shared.js"></script>
+</body>
+</html>
